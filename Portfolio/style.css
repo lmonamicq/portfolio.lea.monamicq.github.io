@@ -1,0 +1,339 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Arial", sans-serif;
+    background-color: #F8F9FA; /* couleur uniforme de fond */
+    color: #333333;
+    line-height: 1.6;
+    padding: 20px; /* marge uniforme autour de la page */
+}
+
+.about-section {
+    display: flex;
+    width: 100%;
+    min-height: 400px;
+    background-color: #F8F9FA;
+    border: 2px solid #0066CC;
+    border-radius: 8px;}
+
+.about-text {
+    flex: 1;
+    background-color: #F8F9FA; /* même couleur que le fond général */
+    color: #333333; /* texte en noir pour contraste */
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: justify;
+
+}
+
+.about-text h1 {
+    margin-bottom: 15px;
+    color: #0066CC    ;
+    font-size: 2.5rem;
+}
+
+.about-text p {
+    max-width: 75ch;
+    line-height: 1.6;
+}
+
+.about-photo {
+    flex: 1;
+    background-color: #F8F9FA; /* couleur beige pour la photo */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.about-photo img {
+    max-width: 80%;
+    height: auto;
+    border: 1px solid #0066CC;
+    border-radius: 8px;
+}
+
+#menu {
+    background-color: #F8F9FA; 
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    border: 1px solid #0066CC;
+    border-radius: 8px;
+    padding: 10px 15px;
+    z-index: 1000;
+}
+
+#menu ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#menu ul li a {
+    color: #1481ed;
+    font-weight: bold;
+    position: relative;
+    padding-left: 15px;
+}
+
+section h1 {
+    color: #0066CC    ;
+    margin-bottom: 20px;
+    font-size: 2rem;
+}
+
+section h2 {
+    margin-top: 30px;
+    margin-bottom: 10px;
+    color: #333333;
+}
+
+section h3 {
+    margin-top: 20px;
+    margin-bottom: 8px;
+    color: #0066CC;
+}
+
+section ul {
+    margin-left: 20px;
+    margin-bottom: 20px;
+    list-style: disc;
+}
+
+section p {
+    margin-bottom: 15px;
+}
+
+.highlight {
+    color: #0066CC;
+}
+
+/* EXPÉRIENCES - inchangé */
+.experiences-section {
+    background-color: #F8F9FA; 
+    border: 2px solid #e6d9ca ;
+    border-radius: 12px;
+    padding: 40px 20px;
+}
+
+.experiences-section h1 {
+    color: #e6d9ca} 
+.experiences-section h2 {
+    color: #333333 ;} 
+
+/* Bloc Mes missions et Compétences */
+.experiences-1 {
+    display: flex;
+    justify-content: center; /* centré horizontalement */
+    align-items: flex-start; /* aligné en haut */
+    gap: 20px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.missions, .competences {
+    flex: 1 1 300px; /* largeur flexible minimum 300px */
+    background-color: #F8F9FA; /* bleu clair transparent */
+    color: #333333 ; /* texte beige */
+    border: 2px solid #e6e0d8 ;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: justify;
+}
+
+/* H3 à l’intérieur des blocs */
+.missions h3, .competences h3 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* COMPÉTENCES - inchangé */
+.bloc-competence  h1 {
+        color: #0066CC
+    } 
+    .bloc-competence  h2 {
+        color: #333333
+    } 
+.bloc-competence {
+    background-color: #F8F9FA; 
+    color: #0066CC;
+    border: 2px solid #0066CC;
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 0.5rem;
+    flex: 1 1 200px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.blocs-container {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 1rem; 
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+}
+
+.bloc-competence a {
+    display: inline-block;
+    margin-top: 0.5rem;
+    color: #0066CC;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.bloc-competence a:hover {
+    color: #fff;
+}
+
+.bloc-competence.expanded {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    max-height: 80vh;
+    overflow-y: auto;
+    z-index: 2000;
+    background-color: #F8F9FA;
+    color: #0066CC;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 0 20px #333333;
+}
+
+.blocs-container.dimmed .bloc-competence:not(.expanded) {
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+/* ===== RÈGLES D'ALIGNEMENT POUR RÉALISATIONS ===== */
+#realisations {
+    background-color: #F8F9FA;
+    color: #333333;
+    padding: 40px 20px;
+    border: 2px solid #e6e0d8;
+    border-radius: 12px;
+  }
+  
+  /* Ligne qui contient carrousel + texte (assure l'équilibre 50/50) */
+  .realisations-row {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+  
+  /* le paragraphe prend la moitié de l'espace */
+  .realisations-row > p {
+    flex: 1 1 400px;
+    text-align: justify;
+    line-height: 1.6;
+  }
+  
+  /* le carrousel prend aussi la moitié */
+  .carousel {
+    flex: 1 1 400px;
+    position: relative;
+    width: 100%;
+    max-width: 700px; /* limite la largeur si écran large */
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    background: #FFF;
+  }
+  
+  /* piste qui contient les slides */
+  .carousel-track {
+    display: flex;
+    transition: transform 0.45s ease;
+    will-change: transform;
+  }
+  
+  /* chaque image = une "slide" qui prend 100% de la largeur du carousel */
+  .carousel-track img {
+    flex: 0 0 100%;   /* <-- essentiel pour empêcher l'empilement */
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+  }
+  
+  /* flèches */
+  .carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #0066CC;
+    border: none;
+    color: #fff;
+    font-size: 1.6rem;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 20;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .carousel-btn:hover { background-color: #0052FF; }
+  .carousel-btn.prev { left: 10px; }
+  .carousel-btn.next { right: 10px; }
+  
+  /* responsive : empile carrousel / texte sur petits écrans */
+  @media (max-width: 900px) {
+    .realisations-row {
+      flex-direction: column-reverse; /* texte d'abord, carrousel ensuite */
+    }
+    .realisations-row > p,
+    .carousel {
+      width: 100%;
+      flex: unset;
+    }
+  }
+  
+  #footer {
+    background-color: #333333;
+    color: #ffffff;
+    padding: 20px;
+    text-align: center;
+}
+
+#footer p {
+    margin: 10px 0;
+}
+
+#footer a {
+    color: #0066CC;
+    font-weight: bold;
+}
+
+#footer i {
+    margin-right: 8px;
+    color: #0066CC;
+}
+@media (max-width: 768px) {
+    #apropos div,
+    #realisations div {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    #menu {
+        right: 10px;
+        top: 10px;
+    }
+}
